@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <div class="badge"></div>
+        <div>
+          <div>Register</div>
+          <div style="color:rgba(255,255,255,.6); font-size:12px;">Create a new account</div>
+        </div>
+      </div>
+      <div class="navlinks">
+        <a class="pill" href="/">Home</a>
+        <a class="pill" href="/login">Login</a>
+        <a class="pill" href="/dashboard">Dashboard</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="h1">Create your account</div>
+        <p class="sub">Register with name, email, and password.</p>
+
+        <form id="registerForm" class="form" style="margin-top:14px;">
+          <div>
+            <label>Full Name</label>
+            <input class="input" name="full_name" type="text" placeholder="Your name" required />
+          </div>
+
+          <div>
+            <label>Email</label>
+            <input class="input" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+
+          <div>
+            <label>Password</label>
+            <input class="input" name="password" type="password" placeholder="Min 8 characters" required />
+          </div>
+
+          <div class="row">
+            <button class="btn btn-primary" type="submit">Create account</button>
+            <a class="btn" href="/login">I already have an account</a>
+          </div>
+        </form>
+
+        <div id="msg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="h1" style="font-size:20px;">Notes</div>
+        <p class="sub">
+          • Duplicate emails will be rejected.<br/>
+          • Passwords are stored securely (hashed).<br/>
+          • This UI calls the same API endpoints.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

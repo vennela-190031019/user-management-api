@@ -3,6 +3,12 @@ from sqlalchemy.orm import Session
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi import Security
 
+from fastapi import Request
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
+
 
 from .database import Base, engine, get_db
 from . import schemas, crud, auth, models
@@ -11,6 +17,10 @@ security = HTTPBearer()
 
 
 app = FastAPI(title="User Management API (Simple)")
+
+templates = Jinja2Templates(directory="app/templates")
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
 
 # Create tables (simple approach for beginners)
 Base.metadata.create_all(bind=engine)
@@ -43,9 +53,10 @@ def get_current_user(
 
 
 
-@app.get("/")
+@app.get("/api")
 def home():
     return {"message": "User Management API is running"}
+
 
 
 @app.post("/register", response_model=schemas.UserOut)
@@ -83,3 +94,20 @@ def list_users(
     current_user: models.User = Depends(get_current_user)  # protected
 ):
     return db.query(models.User).all()
+
+
+@app.get("/", response_class=HTMLResponse)
+def ui_home(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
+
+@app.get("/register", response_class=HTMLResponse)
+def ui_register(request: Request):
+    return templates.TemplateResponse("register.html", {"request": request})
+
+@app.get("/login", response_class=HTMLResponse)
+def ui_login(request: Request):
+    return templates.TemplateResponse("login.html", {"request": request})
+
+@app.get("/dashboard", response_class=HTMLResponse)
+def ui_dashboard(request: Request):
+    return templates.TemplateResponse("dashboard.html", {"request": request})

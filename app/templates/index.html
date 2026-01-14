@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>User Management App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <div class="badge"></div>
+        <div>
+          <div>User Management</div>
+          <div style="color:rgba(255,255,255,.6); font-size:12px;">FastAPI • JWT • SQLite</div>
+        </div>
+      </div>
+      <div class="navlinks">
+        <a class="pill" href="/register">Register</a>
+        <a class="pill" href="/login">Login</a>
+        <a class="pill" href="/dashboard">Dashboard</a>
+        <a class="pill" href="/docs">Docs</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="card">
+        <div class="h1">Secure account access, made simple.</div>
+        <p class="sub">
+          A clean backend + lightweight UI for registration, login, and protected profile endpoints.
+          Built for portfolio and interview demos.
+        </p>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="label">Auth</div>
+            <div class="value">JWT Bearer</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Storage</div>
+            <div class="value">SQLite + ORM</div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:14px;">
+          <a class="btn btn-primary" href="/register">Create account</a>
+          <a class="btn btn-success" href="/login">Sign in</a>
+          <a class="btn" href="/dashboard">Open dashboard</a>
+        </div>
+
+        <div class="footer">
+          Tip: After login, your token is stored in the browser (localStorage) for this demo.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="h1" style="font-size:20px;">What you can demo</div>
+        <p class="sub" style="margin-top:6px;">
+          • Register users<br/>
+          • Login to get token<br/>
+          • View profile (/me)<br/>
+          • List users (/users)
+        </p>
+        <div style="margin-top:14px;">
+          <pre class="code">GET  /me        (protected)
+GET  /users     (protected)
+POST /register
+POST /login</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
